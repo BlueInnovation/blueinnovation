@@ -362,3 +362,9 @@ cd <repository-name>
 npm i
 npm run dev
 ```
+
+## Pubblicazione su Cloudflare
+
+Il sito è anche su Cloudflare Workers (`wrangler.jsonc`): https://blue-innovation-website.lms-yag-uat.workers.dev
+Le dipendenze si installano da `bun.lockb` (`bun install`), la build è `bun run build`.
+`worker/index.js` riprende le regole di `vercel.json`: redirect su https://www.blueinnovation.it, immagini `/app/Immagini/*` da Vercel Blob e PDF delle policy da Lovable.
