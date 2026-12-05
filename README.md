@@ -365,6 +365,7 @@ npm run dev
 
 ## Pubblicazione su Cloudflare
 
-Il sito è anche su Cloudflare Workers (`wrangler.jsonc`): https://blue-innovation-website.lms-yag-uat.workers.dev
-Le dipendenze si installano da `bun.lockb` (`bun install`), la build è `bun run build`.
-`worker/index.js` riprende le regole di `vercel.json`: redirect su https://www.blueinnovation.it, immagini `/app/Immagini/*` da Vercel Blob e PDF delle policy da Lovable.
+Il sito è pubblicato su Cloudflare Workers (`wrangler.jsonc`, Worker `blue-innovation-website`): https://www.blueinnovation.it
+Ogni push su `main` fa partire la build in automatico. Le dipendenze si installano da `bun.lockb` (`bun install`), la build è `bun run build`.
+`worker/index.js` fa solo il redirect su https://www.blueinnovation.it (da http:// e dal dominio senza www); tutto il resto è servito da `dist/`.
+Il PDF della politica sulla parità di genere è nel repository, in `public/documenti/politica-parita-di-genere-blue-innovation.pdf`, e si scarica da https://www.blueinnovation.it/documenti/politica-parita-di-genere-blue-innovation.pdf.

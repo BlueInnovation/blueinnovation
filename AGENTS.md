@@ -1,6 +1,5 @@
 # Architecture
 
 - Keep the gender equality policy content in a dedicated bilingual data module and render it at `/parita-di-genere`; this isolates long legal content from the shared language context.
-- Serve the original policy PDF through a Lovable Assets pointer and a same-origin download link so the document stays unchanged and outside the repository.
-- Provide a top-level PDF link on the published Lovable origin as a fallback for preview browsers that restrict downloads; this also avoids preview access gates.
-- Deploy the public site on Vercel: preserve existing media rewrites, proxy Lovable Assets on the same-origin path, and serve index.html for extensionless client routes; this supports direct page navigation and PDF downloads without changing DNS.
+- Keep the original policy PDF in the repository at `public/documenti/politica-parita-di-genere-blue-innovation.pdf` and link it from the page with the same-origin path `/documenti/politica-parita-di-genere-blue-innovation.pdf` (both the download and the open link); do not depend on Lovable Assets or other external hosts.
+- Deploy the public site on Cloudflare Workers (`wrangler.jsonc`, Worker `blue-innovation-website`): `worker/index.js` only redirects http:// and the apex domain to https://www.blueinnovation.it; everything else is served from `dist/`, with index.html for client routes (`not_found_handling`). There is no Vercel configuration.

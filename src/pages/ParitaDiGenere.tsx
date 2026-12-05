@@ -4,7 +4,8 @@ import { Button } from "@/components/ui/button";
 import { Download, FileText } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { genderEquality } from "@/content/genderEquality";
-import policyAsset from "@/assets/politica-parita-di-genere.pdf.asset.json";
+
+const POLICY_PDF = "/documenti/politica-parita-di-genere-blue-innovation.pdf";
 
 export default function ParitaDiGenere() {
   const { lang } = useLanguage();
@@ -13,12 +14,12 @@ export default function ParitaDiGenere() {
   const download = (
     <div className="flex flex-col items-start gap-1">
       <Button asChild variant="link" className="h-auto justify-start px-0 py-2 whitespace-normal text-left">
-        <a href={policyAsset.url} download="Politica-Parita-di-Genere-Blue-Innovation.pdf">
+        <a href={POLICY_PDF} download="Politica-Parita-di-Genere-Blue-Innovation.pdf">
           <Download aria-hidden="true" />{content.download}
         </a>
       </Button>
       <Button asChild variant="link" className="h-auto justify-start px-0 py-2 whitespace-normal text-left">
-        <a href={`https://blueinnovation.lovable.app${policyAsset.url}`} target="_blank" rel="noopener noreferrer">
+        <a href={POLICY_PDF} target="_blank" rel="noopener noreferrer">
           <FileText aria-hidden="true" />{it ? "Apri il PDF" : "Open PDF"}
         </a>
       </Button>

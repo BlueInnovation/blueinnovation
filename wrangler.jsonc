@@ -1,6 +1,6 @@
 {
   // Deploy su Cloudflare Workers: pubblica dist/ generata da `bun run build` (dipendenze da bun.lockb).
-  // worker/index.js riprende le regole di vercel.json (redirect, Vercel Blob, PDF da Lovable).
+  // worker/index.js fa solo il redirect su https://www.blueinnovation.it; tutto il resto è servito da dist/.
   "name": "blue-innovation-website",
   "main": "worker/index.js",
   "compatibility_date": "2026-11-01",
