@@ -1,4 +1,38 @@
-# Blue Innovation Redesign
+# Blue Innovation — sito web
+
+Sito istituzionale di Blue Innovation, pubblicato su https://www.blueinnovation.it.
+
+Stack: React 18, TypeScript, Vite, Tailwind CSS e componenti shadcn/ui; test con Vitest.
+
+## Sviluppo in locale
+
+Servono Node.js e npm ([installazione con nvm](https://github.com/nvm-sh/nvm#installing-and-updating)).
+
+```sh
+git clone https://github.com/BlueInnovation/blueinnovation
+cd blueinnovation
+npm ci
+npm run dev
+```
+
+Prima di pubblicare:
+
+```sh
+npx vitest run
+npx tsc -p tsconfig.app.json --noEmit
+npm run build
+```
+
+## Pubblicazione su Cloudflare
+
+Il sito è pubblicato su Cloudflare Workers (`wrangler.jsonc`, Worker `blue-innovation-website`): https://www.blueinnovation.it
+Ogni push su `main` fa partire la build in automatico. Le dipendenze si installano da `bun.lockb` (`bun install`), la build è `bun run build`.
+`worker/index.js` fa solo il redirect su https://www.blueinnovation.it (da http:// e dal dominio senza www); tutto il resto è servito da `dist/`.
+Il PDF della politica sulla parità di genere è nel repository, in `public/documenti/politica-parita-di-genere-blue-innovation.pdf`, e si scarica da https://www.blueinnovation.it/documenti/politica-parita-di-genere-blue-innovation.pdf.
+
+## Brief di design originale
+
+Il brief da cui è nato il redesign, conservato come riferimento per identità, tono e struttura delle sezioni.
 
 Create a premium, modern, corporate consulting website for a company called Blue Innovation (https://www.blueinnovation.it/)
 
@@ -339,33 +373,3 @@ FINAL INSTRUCTION
 Redesign and modernize the current Blue Innovation website into a significantly more premium, modern, and authoritative consulting website while preserving brand identity, colors, tone, and hero message.
 
 The result must feel like a top-tier global consulting firm website.
-
-This project was built with [Lovable](https://lovable.dev).
-
-**Live app**: https://blueinnovation.lovable.app
-
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/3c173b9d-3a54-4f6e-8f98-5f89477ec61a).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
-
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
-```
-
-## Pubblicazione su Cloudflare
-
-Il sito è pubblicato su Cloudflare Workers (`wrangler.jsonc`, Worker `blue-innovation-website`): https://www.blueinnovation.it
-Ogni push su `main` fa partire la build in automatico. Le dipendenze si installano da `bun.lockb` (`bun install`), la build è `bun run build`.
-`worker/index.js` fa solo il redirect su https://www.blueinnovation.it (da http:// e dal dominio senza www); tutto il resto è servito da `dist/`.
-Il PDF della politica sulla parità di genere è nel repository, in `public/documenti/politica-parita-di-genere-blue-innovation.pdf`, e si scarica da https://www.blueinnovation.it/documenti/politica-parita-di-genere-blue-innovation.pdf.
